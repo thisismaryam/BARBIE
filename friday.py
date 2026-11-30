@@ -33,10 +33,14 @@ def chat(history, message, client=None):
         try:
             import requests
         except ImportError:
+            history.pop()  # Remove failed message
             return "Chat unavailable (requests not installed)."
+
         key = os.environ.get("GROQ_API_KEY")
         if not key:
+            history.pop()  # Remove failed message
             return "GROQ_API_KEY is not set. See README."
+
         try:
             r = requests.post(
                 "https://api.groq.com/openai/v1/chat/completions",
@@ -48,9 +52,12 @@ def chat(history, message, client=None):
             r.raise_for_status()
             answer = r.json()["choices"][0]["message"]["content"]
         except Exception as e:
+            # <--- THIS IS THE CRITICAL FIX. Remove the unanswered message.
+            history.pop()
             return f"Chat failed: {e}"
     else:
         answer = client(history)
+
     history.append({"role": "assistant", "content": answer})
     return answer
 
