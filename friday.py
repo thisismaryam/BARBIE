@@ -29,18 +29,19 @@ def done_task(tasks, n_str):
 
 def chat(history, message, client=None):
     history.append({"role": "user", "content": message})
+    
     if client is None:
         try:
             import requests
         except ImportError:
             history.pop()
             return "Chat unavailable (requests not installed)."
-
+        
         key = os.environ.get("GROQ_API_KEY")
         if not key:
             history.pop()
             return "GROQ_API_KEY is not set. See README."
-
+        
         try:
             r = requests.post(
                 "https://api.groq.com/openai/v1/chat/completions",
@@ -51,11 +52,16 @@ def chat(history, message, client=None):
             r.raise_for_status()
             answer = r.json()["choices"][0]["message"]["content"]
         except Exception as e:
-            history.pop()  # CRITICAL: Remove the failed message
+            history.pop() 
             return f"Chat failed: {e}"
     else:
-        answer = client(history)
-
+        # THIS IS THE FIX: Wrap the client call in a try/except
+        try:
+            answer = client(history)
+        except Exception as e:
+            history.pop()
+            return f"Chat failed: {e}"
+            
     history.append({"role": "assistant", "content": answer})
     return answer
 
