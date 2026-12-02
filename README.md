@@ -13,7 +13,6 @@ Unknown commands get a polite, literal answer — BARBIE does exactly what you s
 ## Install
 
 ```bash
-git clone https://github.com/<you>/barbie.git
-cd barbie
-python -m pip install pytest requests# my barbie project 
-# day 2 
+git clone https://github.com/thisismaryam/BARBIE.git
+cd BARBIE
+python -m pip install pytest requests

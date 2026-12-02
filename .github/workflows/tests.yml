@@ -14,7 +14,7 @@ jobs:
       - run: python -m pytest
       - name: No API keys anywhere in the history
         run: |
-          if git log -p | grep -E "sk-[a-zA-Z0-9]{20,}"; then
+          if git log -p | grep -E "sk-[a-zA-Z0-9]{20,}|gsk_[a-zA-Z0-9]{20,}"; then
             echo "API key found in history!"
             exit 1
           fi
