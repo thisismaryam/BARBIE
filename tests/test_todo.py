@@ -17,9 +17,9 @@ def test_list():
 
 
 def test_done():
-    tasks = ["task1"]
-    assert "Done: task1" in handle(tasks, "done 1")
-    assert "task1 (done)" in tasks[0]
+    tasks = ["first", "task1", "last"]
+    assert "Done: task1" in handle(tasks, "done 2")
+    assert tasks == ["first", "last"]
 
 
 def test_unknown_command_and_bounds():
@@ -27,6 +27,7 @@ def test_unknown_command_and_bounds():
     assert "Sorry" in handle(tasks, "frobnicate")
     assert "Sorry" in handle(tasks, "done 0")
     assert "Sorry" in handle(tasks, "done 99")
+    assert tasks == ["task1"]
 
 
 def test_handle_signature():

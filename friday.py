@@ -1,6 +1,4 @@
-from chat import chat
-
-_history = []
+from chat import ask
 
 # ---------- logic (importable, testable, no stdin) ----------
 
@@ -22,9 +20,8 @@ def done_task(tasks, n_str):
     except ValueError:
         return f"Sorry, '{n_str}' is not a number."
     if not (1 <= n <= len(tasks)):
-        return f"Sorry, there's no task numbered {n}."  # Fixed spacing here
-    t = tasks[n-1]
-    tasks[n-1] = f"{t} (done)"
+        return f"Sorry, there's no task numbered {n}."
+    t = tasks.pop(n - 1)
     return f"Done: {t}"
 
 
@@ -42,7 +39,7 @@ def handle(tasks, line):
     if cmd == "done":
         return done_task(tasks, rest)
     if cmd == "chat":
-        return chat(_history, rest)
+        return ask(rest)
     if cmd == "quit":
         return None
     return f"Sorry, I don't know '{cmd}'. I can do: add, list, done, chat, quit."
