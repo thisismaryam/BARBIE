@@ -25,8 +25,10 @@ to connect to an OpenAI-compatible chat endpoint. For example, with Ollama runni
 locally in PowerShell:
 
 ```powershell
-$env:FRIDAY_URL = "http://localhost:11434/v1/chat/completions"
-$env:FRIDAY_MODEL = "your-local-model"
+$env:FRIDAY_URL = "https://api.groq.com/openai/v1/chat/completions"
+$env:FRIDAY_MODEL = "openai/gpt-oss-120b"
+$env:FRIDAY_API_KEY = "paste-your-key-here"
+python friday.py
 python friday.py
 ```
 

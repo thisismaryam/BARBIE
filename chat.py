@@ -35,6 +35,7 @@ def send_to_model(request):
         data=json.dumps(request).encode(),
         headers={
             "Content-Type": "application/json",
+            "User-Agent": "BARBIE/1.0",
             "Authorization": "Bearer " + os.environ.get("FRIDAY_API_KEY", "none"),
         },
     )
